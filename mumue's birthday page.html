@@ -1,0 +1,205 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Mufaro!</title>
+
+    <!-- Cute Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            text-align: center;
+            color: #fff;
+            font-family: 'Dancing Script', cursive;
+            overflow-x: hidden;
+            overflow-y: auto;
+            position: relative;
+        }
+
+            /* 🌸 Glitter Background */
+            body::before, body::after {
+                content: "";
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                z-index: -1;
+            }
+
+            body::before {
+                background: radial-gradient(circle at center, #ffb6c1, #ff69b4);
+            }
+
+            body::after {
+                background: url('https://i.imgur.com/kM7LZ4O.gif');
+                background-size: cover;
+                opacity: 0.25;
+                animation: glitter 10s linear infinite;
+            }
+
+        @keyframes glitter {
+            0% {
+                background-position: 0 0;
+            }
+
+            100% {
+                background-position: 1000px 1000px;
+            }
+        }
+
+        h1 {
+            font-size: 4em;
+            text-shadow: 2px 2px 8px rgba(255, 105, 180, 0.8);
+            margin-top: 50px;
+            animation: fadeIn 2s ease;
+        }
+
+        #countdown {
+            font-size: 2em;
+            background: rgba(255, 255, 255, 0.3);
+            padding: 15px 30px;
+            border-radius: 20px;
+            margin: 20px auto;
+            display: inline-block;
+            color: #fff;
+            text-shadow: 1px 1px 5px #ff69b4;
+            animation: fadeIn 3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        /* 💗 Heart-shaped music card */
+        .heart-card {
+            position: relative;
+            display: inline-block;
+            background: #ff80b3;
+            width: 360px;
+            height: 320px;
+            border-radius: 20px;
+            margin: 20px auto;
+            box-shadow: 0 4px 25px rgba(0,0,0,0.4);
+            animation: fadeIn 4s ease;
+            overflow: hidden;
+        }
+
+            .heart-card::before,
+            .heart-card::after {
+                content: "";
+                position: absolute;
+                top: -100px;
+                width: 200px;
+                height: 200px;
+                background: #ff80b3;
+                border-radius: 50%;
+            }
+
+            .heart-card::before {
+                left: 50px;
+            }
+
+            .heart-card::after {
+                right: 50px;
+            }
+
+            .heart-card iframe {
+                position: relative;
+                top: 40px;
+                width: 320px;
+                height: 180px;
+                border-radius: 15px;
+                border: none;
+                z-index: 2;
+            }
+
+        .music-label {
+            position: relative;
+            top: 45px;
+            font-size: 1.5em;
+            color: white;
+            text-shadow: 1px 1px 6px rgba(255,105,180,0.8);
+        }
+
+        /* TikTok video styling (muted visuals only) */
+        .tiktok-container {
+            margin-top: 40px;
+        }
+
+        blockquote.tiktok-embed {
+            pointer-events: none; /* disables clicks */
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+    <h1>🎂 Happy Birthday Mufaro! 🎉</h1>
+    <div id="countdown">Loading countdown...</div>
+
+    <!-- 💗 Heart Music Card -->
+    <div class="heart-card">
+        <iframe src="https://www.youtube.com/embed/egVAW6l_QU8?autoplay=1&loop=1&playlist=egVAW6l_QU8"
+                title="Anne-Marie - It's My Birthday (Official Video)"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen>
+        </iframe>
+        <div class="music-label">🎶 Anne-Marie – It's My Birthday</div>
+    </div>
+
+    <!-- 🎬 TikTok Video (Muted visual only) -->
+    <div class="tiktok-container">
+        <blockquote class="tiktok-embed"
+                    cite="https://www.tiktok.com/@muf_aroe/video/7551055288569203986"
+                    data-video-id="7551055288569203986"
+                    style="max-width: 605px;min-width: 325px;"
+                    muted="true">
+            <section></section>
+        </blockquote>
+    </div>
+    <script async src="https://www.tiktok.com/embed.js"></script>
+
+    <script>
+        // 🎉 Countdown timer
+        const targetDate = new Date("October 8, 2025 00:00:00").getTime();
+        const countdown = document.getElementById("countdown");
+
+        const timer = setInterval(() => {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            countdown.innerHTML = `${days}d ${hours}h ${minutes}m ${seconds}s`;
+
+            if (distance < 0) {
+                clearInterval(timer);
+                countdown.innerHTML = "🎈 It's your birthday, Mufaro! 🎈";
+            }
+        }, 1000);
+
+        // 💤 Mute TikTok video (when it loads)
+        window.addEventListener("load", () => {
+            const tikTokFrames = document.querySelectorAll("iframe[src*='tiktok.com']");
+            tikTokFrames.forEach(frame => {
+                frame.setAttribute("muted", "true");
+            });
+        });
+    </script>
+</body>
+</html>
